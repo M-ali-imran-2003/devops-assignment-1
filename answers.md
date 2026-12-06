@@ -35,6 +35,155 @@ a. The four DORA metrics are deployment frequency, lead time for changes, change
 b. An automated test that fails a push within minutes = Feedback. A blameless review after an outage = Continual learning. Releasing small changes every day instead of one big quarterly release = Flow.
 
 
+### Part 2, Task 1
+
+Commands:
+```bash
+mkdir -p ~/assignment/linux/data/reports ~/assignment/linux/data/archive
+ls -R ~/assignment/linux
+```
+
+Output:
+```text
+/home/ali/assignment/linux:
+data
+
+/home/ali/assignment/linux/data:
+archive  reports
+
+/home/ali/assignment/linux/data/archive:
+
+/home/ali/assignment/linux/data/reports:
+```
+
+
+### Part 2, Task 2
+
+Commands:
+```bash
+cd ~/assignment/linux
+touch report.txt run.sh
+chmod 640 report.txt
+chmod 754 run.sh
+ls -l
+```
+
+Output:
+```text
+total 4
+drwxrwxr-x 4 ali ali 4096 Dec  7 01:19 data
+-rw-r----- 1 ali ali    0 Dec  7 01:22 report.txt
+-rwxr-xr-- 1 ali ali    0 Dec  7 01:22 run.sh
+```
+
+![Part 2 Task 2](screenshots/p2t2.png)
+
+Explanation:
+- report.txt uses 640 (rw-r-----): the owner can read and write, the group can only read, and others have no access.
+- run.sh uses 754 (rwxr-xr--): the owner can read, write and execute, the group can read and execute, and others can only read.
+
+
+### Part 2, Task 3
+
+Commands:
+```bash
+printf 'INFO start\nERROR disk full\nINFO user login\nWARN slow response\nERROR timeout\nINFO user logout\nERROR disk full\nINFO backup done\nWARN memory high\nERROR timeout\nINFO restart\nERROR disk full\n' > server.log
+grep ERROR server.log | wc -l
+grep WARN server.log | wc -l
+grep ERROR server.log | grep disk
+```
+
+Output:
+```text
+5
+2
+ERROR disk full
+ERROR disk full
+ERROR disk full
+```
+
+Explanation:
+grep filters the lines that match, and wc -l counts the lines it receives through the pipe. The last command pipes the ERROR lines into a second grep to keep only those that also contain 'disk'.
+
+
+### Part 2, Task 4
+
+Commands:
+```bash
+sleep 600 &
+ps
+kill 11049
+ps
+sleep 600 &
+ps
+kill -9 11060
+ps
+```
+
+Output:
+```text
+[1] 11049
+
+    PID TTY          TIME CMD
+   6626 pts/0    00:00:00 bash
+  11049 pts/0    00:00:00 sleep
+  11050 pts/0    00:00:00 ps
+
+    PID TTY          TIME CMD
+   6626 pts/0    00:00:00 bash
+  11058 pts/0    00:00:00 ps
+[1]+  Terminated              sleep 600
+
+[1] 11060
+
+    PID TTY          TIME CMD
+   6626 pts/0    00:00:00 bash
+  11060 pts/0    00:00:00 sleep
+  11061 pts/0    00:00:00 ps
+
+    PID TTY          TIME CMD
+   6626 pts/0    00:00:00 bash
+  11062 pts/0    00:00:00 ps
+[1]+  Killed                  sleep 600
+```
+
+![Part 2 Task 4](screenshots/p2t4.png)
+
+Explanation:
+A plain kill sends SIGTERM, which politely asks the process to stop so it can clean up first. kill -9 sends SIGKILL, which the process cannot ignore and which ends it immediately. I use plain kill first, and kill -9 only when a process is frozen and ignores SIGTERM.
+
+
+### Part 2, Task 5
+
+Commands:
+```bash
+whoami
+groups
+sudo apt update
+```
+
+Output:
+```text
+ali
+
+ali adm cdrom sudo dip plugdev lpadmin lxd sambashare
+
+[sudo] password for ali: 
+Hit:1 https://dl.google.com/linux/chrome-stable/deb stable InRelease
+Hit:2 http://security.ubuntu.com/ubuntu jammy-security InRelease          
+Hit:3 http://us.archive.ubuntu.com/ubuntu jammy InRelease                 
+Hit:4 http://us.archive.ubuntu.com/ubuntu jammy-updates InRelease
+Hit:5 http://us.archive.ubuntu.com/ubuntu jammy-backports InRelease
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+30 packages can be upgraded. Run 'apt list --upgradable' to see them.
+```
+
+Explanation:
+With sudo I get admin rights only for the one command that needs it, so a typo can't damage the whole system. It also asks for my password and records who ran what. A root shell gives full power to every command, which is much riskier.
+
+
 ### Part 3, Task 1
 
 Commands:
@@ -157,4 +306,10 @@ Output:
 ```text
 origin	git@github.com:M-ali-imran-2003/devops-assignment-1.git (fetch)
 origin	git@github.com:M-ali-imran-2003/devops-assignment-1.git (push)
+
+60e6174 (HEAD -> main) Part 2: Linux command line answers
+5b93887 (origin/main) added img reference
+3c607c6 Part 1: DevOps concepts answers
+a046ef9 Part 3: update README
+d8356fc Part 3: initial commit with README, answers and .gitignore
 ```
