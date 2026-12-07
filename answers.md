@@ -475,7 +475,7 @@ Branch 'add-ali-tip' set up to track remote branch 'add-ali-tip' from 'origin'.
 
 Explanation:
 1. My PR: https://github.com/Muhammad-Arsam/devops-assignment-1/pull/2
-2. Partner's PR: 
+2. Partner's PR: https://github.com/M-ali-imran-2003/devops-assignment-1/pull/2
 
 
 ### Part 4, Task 4
@@ -666,4 +666,130 @@ ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICOVU5bYwEx1LwcgmHZrDWOnyvV2wIA748lOrXsWBhJr
 
 Explanation:
 - I couldn't reach a partner's machine from WSL, so I used ssh localhost as the assignment allows.
-- The private key (id_devops, without .pub) must stay secret. Only the public key (.pub) is shared. If someone gets my private key, they can log in as me to every machine that trusts my public key, and I'd have to remove the key from authorized_keys and make a new pair
+- The private key (id_devops, without .pub) must stay secret. Only the public key (.pub) is shared. If someone gets my private key, they can log in as me to every machine that trusts my public key, and I'd have to remove the key from authorized_keys and make a new pair.
+
+
+### Part 6, Task 1
+
+Commands:
+```bash
+#!/bin/bash
+HOST_NAME=$(hostname)
+TODAY=$(date +%Y-%m-%d)
+echo "Hostname: $HOST_NAME"
+echo "Date: $TODAY"
+echo "User: $(whoami)"
+echo "Disk usage of /:"
+df -h /
+
+./scripts/sys_report.sh
+```
+
+Output:
+```text
+Hostname: ali-HP-ProBook-630-G8-Notebook-PC
+Date: 2026-12-07
+User: ali
+Disk usage of /:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p5   30G   13G   16G  45% /
+
+```
+
+![Part 6 Task 1](screenshots/p6t1.png)
+
+
+### Part 6, Task 2
+
+Commands:
+```bash
+#!/bin/bash
+SRC="$HOME/assignment/linux"
+DEST="$HOME/assignment/backups"
+TS=$(date +%Y-%m-%d-%H%M)
+
+if [ ! -d "$SRC" ]; then
+    echo "Error: source folder $SRC does not exist" >&2
+    exit 1
+fi
+
+mkdir -p "$DEST"
+tar -czf "$DEST/linux-$TS.tar.gz" -C "$HOME/assignment" linux
+echo "Backup created: $DEST/linux-$TS.tar.gz"
+
+./scripts/backup_linux.sh
+echo $?
+ls ~/assignment/backups
+tar -tzf ~/assignment/backups/linux-2026-12-07-2129.tar.gz
+mv ~/assignment/linux ~/assignment/linux_old
+./scripts/backup_linux.sh
+echo $?
+mv ~/assignment/linux_old ~/assignment/linux
+```
+
+Output:
+```text
+0
+1
+```
+
+![Part 6 Task 2](screenshots/p6t2.png)
+
+
+### Part 6, Task 3
+
+Commands:
+```bash
+#!/bin/bash
+CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost)
+if [ "$CODE" -eq 200 ]; then
+    echo "OK"
+else
+    echo "FAIL $CODE"
+    exit 1
+fi
+
+sudo systemctl start apache2
+./scripts/site_check.sh
+echo $?
+sudo systemctl stop apache2
+./scripts/site_check.sh
+echo $?
+sudo systemctl start apache2
+```
+
+Output:
+```text
+OK
+0
+FAIL 000
+1
+```
+
+![Part 6 Task 3](screenshots/p6t3.png)
+
+
+### Part 6, Task 4
+
+Commands:
+```bash
+crontab -e
+
+*/2 * * * * /home/ali/devops-assignment-1/scripts/site_check.sh >> /home/ali/assignment/cron.log 2>&1
+
+crontab -l
+tail ~/assignment/cron.log
+```
+
+Output:
+```text
+OK
+OK
+OK
+OK
+```
+
+![Part 6 Task 4](screenshots/p6t4.png)
+
+- Every day at 14:30: 30 14 * * *
+- Monday to Friday at 06:00: 0 6 * * 1-5
