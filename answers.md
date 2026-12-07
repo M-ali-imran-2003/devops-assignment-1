@@ -505,3 +505,165 @@ To github.com:M-ali-imran-2003/devops-assignment-1.git
 
 Explanation:
 - Github Issue: https://github.com/M-ali-imran-2003/devops-assignment-1/issues/1
+
+
+### Part 5, Task 1
+
+Commands:
+```bash
+systemctl status apache2 --no-pager
+sudo systemctl stop apache2
+systemctl status apache2 --no-pager
+systemctl is-active apache2
+sudo systemctl start apache2
+sudo systemctl enable apache2
+systemctl is-enabled apache2
+journalctl -u apache2 --since today --no-pager
+```
+
+Output:
+```text
+○ apache2.service - The Apache HTTP Server
+     Loaded: loaded (/lib/systemd/system/apache2.service; enabled; vendor preset: enabled)
+     Active: inactive (dead) since Mon 2026-12-07 20:56:48 PKT; 27s ago
+       Docs: https://httpd.apache.org/docs/2.4/
+    Process: 721 ExecStart=/usr/sbin/apachectl start (code=exited, status=0/SUCCESS)
+    Process: 5007 ExecStop=/usr/sbin/apachectl graceful-stop (code=exited, status=0/SUCCESS)
+   Main PID: 807 (code=exited, status=0/SUCCESS)
+        CPU: 251ms
+
+Dec 07 20:18:18 ali-HP-ProBook-630-G8-Notebook-PC systemd[1]: Starting The Apache HTTP Server...
+Dec 07 20:18:19 ali-HP-ProBook-630-G8-Notebook-PC apachectl[761]: AH00558: apache2: Could not reliab…sage
+Dec 07 20:18:19 ali-HP-ProBook-630-G8-Notebook-PC systemd[1]: Started The Apache HTTP Server.
+Dec 07 20:56:48 ali-HP-ProBook-630-G8-Notebook-PC systemd[1]: Stopping The Apache HTTP Server...
+Dec 07 20:56:48 ali-HP-ProBook-630-G8-Notebook-PC apachectl[5009]: AH00558: apache2: Could not relia…sage
+Dec 07 20:56:48 ali-HP-ProBook-630-G8-Notebook-PC systemd[1]: apache2.service: Deactivated successfully.
+Dec 07 20:56:48 ali-HP-ProBook-630-G8-Notebook-PC systemd[1]: Stopped The Apache HTTP Server.
+Hint: Some lines were ellipsized, use -l to show in full.
+```
+
+![Part 5 Task 1a](screenshots/p5t1a.png)
+
+![Part 5 Task 1b](screenshots/p5t1b.png)
+
+
+Explanation:
+systemctl start runs the service right now, but it won't come back after a reboot. systemctl enable makes it start automatically at boot, but doesn't start it right now.
+
+
+### Part 5, Task 2
+
+Commands:
+```bash
+export APP_ENV=staging
+echo $APP_ENV
+printenv APP_ENV
+```
+
+Output:
+```text
+staging
+staging
+
+
+```
+
+![Part 5 Task 2a](screenshots/p5t2a.png)
+
+![Part 5 Task 2b](screenshots/p5t2b.png)
+
+
+Explanation:
+- In the first terminal it showed staging. In the new terminal it was empty, because export only sets the variable in that shell and its child processes. A new terminal is a different shell.
+- To make it permanent I'd add export APP_ENV=staging to ~/.bashrc.
+
+
+### Part 5, Task 3
+
+Commands:
+```bash
+hostname -I
+ssh-keygen -t ed25519 -f ~/.ssh/id_devops
+ssh-copy-id -i ~/.ssh/id_devops.pub $USER@localhost
+ssh -i ~/.ssh/id_devops localhost
+exit
+cd /tmp && echo "hi from ali" > hello-from-ali.txt
+scp -i ~/.ssh/id_devops hello-from-ali.txt localhost:~/
+ls ~/hello-from-ali.txt
+cat ~/.ssh/authorized_keys
+```
+
+Output:
+```text
+192.168.1.14 
+
+Generating public/private ed25519 key pair.
+Enter passphrase (empty for no passphrase): 
+Enter same passphrase again: 
+Your identification has been saved in /home/ali/.ssh/id_devops
+Your public key has been saved in /home/ali/.ssh/id_devops.pub
+The key fingerprint is:
+SHA256:CklaiaiXgtHJAtNGCO9fLbTF5tLDGgW2Q5aJTEDmNJw ali@ali-HP-ProBook-630-G8-Notebook-PC
+The key's randomart image is:
++--[ED25519 256]--+
+|=*B=..=o         |
+|oXE+o=o+         |
+|+.B + + =        |
+|o+ = o @         |
+|+ = o * S        |
+| o . o * .       |
+|    . o          |
+|                 |
+|                 |
++----[SHA256]-----+
+
+/usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/home/ali/.ssh/id_devops.pub"
+The authenticity of host 'localhost (127.0.0.1)' can't be established.
+ED25519 key fingerprint is SHA256:Eb/VmAqXDNb2lM1I5oHUPfoCoZKhGoI3qWnQeDk07N4.
+This key is not known by any other names
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+/usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
+/usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys
+ali@localhost's password: 
+
+Number of key(s) added: 1
+
+Now try logging into the machine, with:   "ssh 'ali@localhost'"
+and check to make sure that only the key(s) you wanted were added.
+
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 6.8.0-149-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+Expanded Security Maintenance for Applications is not enabled.
+
+30 updates can be applied immediately.
+28 of these updates are standard security updates.
+To see these additional updates run: apt list --upgradable
+
+6 additional security updates can be applied with ESM Apps.
+Learn more about enabling ESM Apps service at https://ubuntu.com/esm
+
+New release '24.04.5 LTS' available.
+Run 'do-release-upgrade' to upgrade to it.
+
+logout
+Connection to localhost closed.
+
+hello-from-ali.txt                                                                                                                                                               100%   12    20.0KB/s   00:00    
+
+/home/ali/hello-from-ali.txt
+
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICOVU5bYwEx1LwcgmHZrDWOnyvV2wIA748lOrXsWBhJr ali@ali-HP-ProBook-630-G8-Notebook-PC
+```
+
+![Part 5 Task 3a](screenshots/p5t3a.png)
+
+![Part 5 Task 3b](screenshots/p5t3b.png)
+
+
+Explanation:
+- I couldn't reach a partner's machine from WSL, so I used ssh localhost as the assignment allows.
+- The private key (id_devops, without .pub) must stay secret. Only the public key (.pub) is shared. If someone gets my private key, they can log in as me to every machine that trusts my public key, and I'd have to remove the key from authorized_keys and make a new pair
