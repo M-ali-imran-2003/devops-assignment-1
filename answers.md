@@ -313,3 +313,195 @@ origin	git@github.com:M-ali-imran-2003/devops-assignment-1.git (push)
 a046ef9 Part 3: update README
 d8356fc Part 3: initial commit with README, answers and .gitignore
 ```
+
+### Part 4, Task 1
+
+Commands:
+```bash
+git switch -c add-notes
+echo "# Notes" > notes.md
+git add notes.md && git commit -m "Add notes.md"
+echo "DevOps is culture plus automation." >> notes.md
+git commit -am "Edit notes.md"
+git switch main
+git merge add-notes
+git branch -d add-notes
+git log --oneline --graph
+```
+
+Output:
+```text
+Switched to a new branch 'add-notes'
+[add-notes 7ad532a] Add notes.md
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.md
+[add-notes 4e93fbb] Edit notes.md
+ 1 file changed, 1 insertion(+)
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+Updating eec13e4..4e93fbb
+Fast-forward
+ notes.md | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 notes.md
+Deleted branch add-notes (was 4e93fbb).
+* 4e93fbb (HEAD -> main) Edit notes.md
+* 7ad532a Add notes.md
+* eec13e4 (origin/main) Part 2: Linux command line answers and part 3 commits
+* 60e6174 Part 2: Linux command line answers
+* 5b93887 added img reference
+* 3c607c6 Part 1: DevOps concepts answers
+* a046ef9 Part 3: update README
+* d8356fc Part 3: initial commit with README, answers and .gitignore
+```
+
+Explanation:
+Yes, it was a fast-forward merge. main had no new commits after I created the branch, so Git just moved the main pointer forward to the branch's last commit and didn't need a merge commit.
+
+
+### Part 4, Task 2
+
+Commands:
+```bash
+echo "Hello from main" > greeting.txt
+git add greeting.txt && git commit -m "Add greeting.txt"
+
+git switch -c branch-a
+echo "Hello from A" > greeting.txt
+git commit -am "Change greeting to A"
+
+git switch main
+git switch -c branch-b
+echo "Hello from B" > greeting.txt
+git commit -am "Change greeting to B"
+
+git switch main
+git merge branch-a
+git merge branch-b
+
+cat greeting.txt
+nano greeting.txt
+git add greeting.txt
+git commit -m "Resolve merge conflict: keep both greetings"
+git push
+```
+
+Output:
+```text
+[main 07a362c] Add greeting.txt
+ 1 file changed, 1 insertion(+)
+ create mode 100644 greeting.txt
+Switched to a new branch 'branch-a'
+[branch-a 1c0a4b8] Change greeting to A
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 3 commits.
+  (use "git push" to publish your local commits)
+Switched to a new branch 'branch-b'
+[branch-b e649254] Change greeting to B
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 3 commits.
+  (use "git push" to publish your local commits)
+Updating 07a362c..1c0a4b8
+Fast-forward
+ greeting.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Auto-merging greeting.txt
+CONFLICT (content): Merge conflict in greeting.txt
+Automatic merge failed; fix conflicts and then commit the result.
+
+<<<<<<< HEAD
+Hello from A
+=======
+Hello from B
+>>>>>>> branch-b
+
+[main ac52dff] Resolve merge conflict: keep both greetings
+Enumerating objects: 19, done.
+Counting objects: 100% (19/19), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (12/12), done.
+Writing objects: 100% (18/18), 1.44 KiB | 736.00 KiB/s, done.
+Total 18 (delta 7), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (7/7), completed with 1 local object.
+To github.com:M-ali-imran-2003/devops-assignment-1.git
+   eec13e4..ac52dff  main -> main
+```
+
+Explanation:
+<<<<<<< HEAD starts the version from the current branch (main). ======= separates the two versions. >>>>>>> branch-b ends the version coming from branch-b. Git couldn't resolve it itself because both branches changed the same line in different ways from the same starting point, and Git can't know which version is correct.
+
+
+### Part 4, Task 3
+
+Commands:
+```bash
+cd ~
+git clone git@github.com:YOURUSER/devops-assignment-1.git partner-fork
+cd partner-fork
+git switch -c add-ali-tip
+mkdir -p tips
+printf 'Automate everything you repeat.\nCommit small and often.\nNever commit secrets.\n' > tips/ali.md
+git add tips/ali.md
+git commit -m "Add DevOps tips from Ali"
+git push -u origin add-ali-tip
+```
+
+Output:
+```text
+printf 'Automate everything you repeat.\nCommit small and often.\nNever commit secrets.\n' > tips/ali.md
+git add tips/ali.md
+git commit -m "Add DevOps tips from Ali"
+git push -u origin add-ali-tip
+[add-ali-tip f654de4] Add DevOps tips from Ali
+ 1 file changed, 3 insertions(+)
+ create mode 100644 tips/ali.md
+Enumerating objects: 6, done.
+Counting objects: 100% (6/6), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 426 bytes | 426.00 KiB/s, done.
+Total 4 (delta 1), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+remote: 
+remote: Create a pull request for 'add-ali-tip' on GitHub by visiting:
+remote:      https://github.com/M-ali-imran-2003/devops-assignment-1-partner/pull/new/add-ali-tip
+remote: 
+To github.com:M-ali-imran-2003/devops-assignment-1-partner.git
+ * [new branch]      add-ali-tip -> add-ali-tip
+Branch 'add-ali-tip' set up to track remote branch 'add-ali-tip' from 'origin'.
+```
+
+Explanation:
+1. My PR: https://github.com/Muhammad-Arsam/devops-assignment-1/pull/2
+2. Partner's PR: 
+
+
+### Part 4, Task 4
+
+Commands:
+```bash
+cd ~/devops-assignment-1
+echo "Part 6 notes: scripts and cron done." >> notes.md
+git commit -am "Add Part 6 notes. Closes #1"
+git push
+```
+
+Output:
+```text
+[main d17edc6] Add Part 6 notes. Closes #1
+ 1 file changed, 1 insertion(+)
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 357 bytes | 357.00 KiB/s, done.
+Total 3 (delta 1), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To github.com:M-ali-imran-2003/devops-assignment-1.git
+   ac52dff..d17edc6  main -> main
+```
+
+Explanation:
+- Github Issue: https://github.com/M-ali-imran-2003/devops-assignment-1/issues/1
